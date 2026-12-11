@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On Cryptography in the Age of AI</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
+
+  <style>
+    a {
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* 45rem of text (720px) plus the 1.5rem side padding from p-4 */
+    .post {
+      max-width: 48rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="post mx-auto p-4 py-md-5">
+    <header class="pb-3 mb-5 border-bottom">
+      <h1 id="on-cryptography-in-the-age-of-ai">On Cryptography in the Age of AI</h1>
+      <h6><a href="../">Louis Tremblay Thibault</a></h6>
+      <h6>December 10, 2026</h6>
+    </header>
+
+    <main>
+      <p>
+        Frontier AI development is pushing the field of cryptography into a transformative phase. In what follows, I lay out a few thoughts about the state of the field and its possible future directions.
+      </p>
+
+      <h3 id="1-hardness-assumptions-and-intelligence" class="mt-5">Hardness assumptions and intelligence</h3>
+      <p>
+        Cryptography is unusual among the sciences in how much of it rests on beliefs about the world we live in. Cryptographers routinely assume that some specific computational problem is hard to solve, and then build cryptosystems relying on that assumption. We trust these problems not because anyone has proven that they are hard, but because they have withstood decades of scrutiny and attacks driven by human intelligence.
+      </p>
+      <p>
+        However, an assumption is an assumption. Nothing prevents someone, or something, from finding a clever new way to show that it does not hold.
+      </p>
+      <p>
+        Ideally, we would like to build secure and scalable systems without depending on hardness assumptions at all. Unfortunately, this is currently not an option for most of what we need. Proving that the problems we assume to be hard are actually hard would imply P ≠ NP, and removing assumptions from our toolbox would bar us from building rich cryptosystems like those that secure the internet today. In a sense, hardness assumptions are a necessary evil that we have learned to live with.
+      </p>
+      <p>
+        The uncertainty that comes with relying on hardness assumptions has grown much larger recently. Only a few years ago, AI systems could not perform well at the International Mathematical Olympiad, even with human guidance. This year, two Millennium Prize problems were announced as solved with the help of AI. It would seem that AI tools unlock a class of problems that previously were out of reach.
+      </p>
+      <p>
+        While this is exciting and inspiring, it is also throwing the field of cryptography into turmoil. It breaks the age-old paradigm of directing human intelligence at a problem for decades and taking its survival as evidence of hardness.
+      </p>
+      <p>
+        The consequences are already visible. Anthropic recently published a new, albeit galactic, quantum cryptanalysis of Module-LWE found using its own models. At the same time, it reported targeting plain LWE with those models without success. The community is therefore gaining confidence in LWE as it has now survived attacks from both human and artificial intelligence. But nothing guarantees that the next generation of models will not find concretely efficient algorithms for the problems that remain.
+      </p>
+      <p>
+        There is currently a great deal of speculation about cryptanalytic findings that have not been made public. On December 2nd, US <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">government</a> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">agencies</a> and <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">technology industry leaders</a> advised an accelerated migration away from legacy cryptography, toward post-quantum standards for which frontier labs have reported no practical attack so far. Nothing has been confirmed, but the prevailing reading of these announcements is that widely deployed elliptic-curve cryptography may be less secure against classical attacks than we thought.
+      </p>
+      <p>
+        Such migrations are global-scale endeavours that take a long time to complete. Yet, artificial intelligence accelerates the cryptography-cryptanalysis cycle. New primitives can be invented more quickly, and we do not have to wait as long to test their limits. This calls for crypto-agility: the ability to quickly update the software that protects our digital infrastructure when our beliefs about hardness assumptions suddenly change.
+      </p>
+
+      <h3 id="2-how-ai-can-help-build-strong-cryptography" class="mt-5">How AI can help build strong cryptography</h3>
+      <p>
+        The tools that threaten our assumptions can also make cryptographers far more capable. Scientists across computer science have already adapted the way they work, which now includes substantially more reliance on AI. Recent results in mathematics show that frontier models let scientists tackle and solve problems once thought out of reach, and the December announcement saga suggests the same holds in cryptanalysis. As such, we now have repeated evidence that AI tools can lift the capabilities of cryptography researchers.
+      </p>
+      <p>
+        Harvesting the full potential of these tools is far from trivial. Even the best models have notoriously poor scientific judgement.
+      </p>
+      <p>
+        François Jacob split a scientist's occupation into day science and night science. Day science is the methodical, almost mechanical execution of experiments and measurements. Night science is the intuitive exploration driven by curiosity and judgement. Seen through this lens, AI is already extremely capable at day science, but to this day still fails at night science. To get the most out of these tools, one has to drive and steer the models toward paths that make sense in a night-science way.
+      </p>
+      <p>
+        A scientist equipped with decent judgement and intuition, and a tremendous amount of compute, can now tackle problems far more difficult than before. I believe that we, as scientists, should dare to be more ambitious about the problems we set out to solve. As a first source of inspiration, I propose the following areas which I believe have become more meaningful in the age of AI.
+      </p>
+      <ul>
+        <li class="mb-2">
+          <strong>Understanding our assumptions.</strong> As much as AI can break systems we thought were secure, it can also help us gain a better mathematical understanding of cryptographic assumptions.
+        </li>
+        <li class="mb-2">
+          <strong>Unconditional cryptography.</strong> Sub-fields of cryptography that do not rely on hardness assumptions, such as quantum key distribution and information-theoretically secure constructions, should be given more attention.
+        </li>
+        <li class="mb-2">
+          <strong>Making crypto-agility practical.</strong> AI tools can quickly inventory the cryptographic code and methods buried in legacy software, and help update our digital infrastructure when the need arises.
+        </li>
+      </ul>
+
+      <h3 id="3-concentration-of-power-and-what-is-left-for-academia" class="mt-5">Concentration of power, and what is left for academia</h3>
+      <p>
+        I recommend reading Paul Grubbs' recent <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">essay</a> on the risks facing the cryptography community if frontier AI labs were to restrict access to mainstream models for cryptography research. Strikingly, while this essay was being drafted, the labs in question did exactly that. As a result of this, scientific power is strongly concentrated in the hands of a select few.
+      </p>
+      <p>
+        For the good of their field, I believe cryptographers should have access to the best possible scientific tools. When states and frontier labs attempt to sever the link to scientific resources of such importance, individuals and academia should push back, diversify and seek sovereignty.
+      </p>
+      <p>
+        For example, one way to diversify is to invest in independent AI systems: local inference of open-weight models, open harnesses and open agentic frameworks. Admittedly, this is a lot of effort to put in. It is the price to pay for sovereignty. One should also take into account the risks related to basing inference infrastructure on open-weight models, as their regulatory fate is uncertain to this day.
+      </p>
+      <p>
+        One of the key benefits of academia is research liberty. Academics choose what to work on, and the understudied subfields mentioned above now look better than ever against a newly accelerated cryptography–cryptanalysis cycle.
+      </p>
+
+      <h3 id="4-how-cryptography-can-help-ai" class="mt-5">How cryptography can help AI</h3>
+      <p>
+        I believe cryptographers can influence emerging AI systems for the better in three main ways. First, privacy-enhancing technologies can give users of AI stronger privacy guarantees. Second, cryptography can help build trustworthy AI systems. Third, cryptographers can play a concrete role in AI safety.
+      </p>
+
+      <h5 id="privacy" class="mt-4">Privacy</h5>
+      <p>
+        We cryptographers know that privacy is a hard sell for businesses. It usually enters a product because regulation demands it, or out of the good faith of a company with resources to spare.
+      </p>
+      <p>
+        The current state of privacy in AI products is discouraging. More and more people feed critical personal and business information to frontier labs, strengthening the power they already hold. At best, AI service providers promise not to use this very sensitive information for training or other ends. End users have no verifiable guarantee that attests to this.
+      </p>
+      <p>
+        We have seen countless data breaches across the internet over the years. Some have already targeted AI service providers and leaked users' chat histories, and it is reasonable to expect more. Cryptography can obviously help here. Sound key management and confidential computing, whether it be from trusted execution environments, fully homomorphic encryption or secure multi-party computation, can minimize the risks associated with those attacks that have exposed sensitive user data in the past.
+      </p>
+
+      <h5 id="trustworthy-ai" class="mt-4">Trustworthy AI</h5>
+      <p>
+        Trustworthy AI is an established subfield of AI research. It studies how to build AI systems that are privacy-preserving, accountable, explainable, reliable and fair. Interestingly, it borrows many of its techniques from cryptography: differential privacy, cryptographic proofs, homomorphic encryption and secure multi-party computation.
+      </p>
+      <p>
+        I believe this subfield would benefit greatly from additional scrutiny and creativity from the cryptographic community. There is so much to do, and so little cryptographer attention is paid to it. Several problems in AI trustworthiness have a cryptographic solution. For example, suppose an inference provider is subjected to an audit to test that its model satisfies some notion of fairness. The inference provider need not answer queries with the model that was audited if it is not bound to it. As a solution, cryptographic commitments and commit-and-prove SNARKs can be used to bind the inference provider to the model that was audited.
+      </p>
+
+      <h5 id="ai-safety" class="mt-4">AI safety</h5>
+      <p>
+        Frontier AI development poses a wide array of very real risks. An international agreement on the pace of frontier model development is bound to fail if there is no protocol for verifying that each party keeps its promises. Each party must be able to verify reliably that the others are complying, without gaining access to their intellectual property or trade secrets.
+      </p>
+      <p>
+        In the context of frontier AI, verification means the ability to check claims about every step of a model's supply chain:
+      </p>
+      <ul>
+        <li>the hardware it runs on;</li>
+        <li>the electricity used for training and inference;</li>
+        <li>the algorithms used to train it;</li>
+        <li>the data it was trained on;</li>
+        <li>its compliance with trustworthiness audits;</li>
+        <li>its size and capabilities.</li>
+      </ul>
+      <p>
+        Ideally, all of this is verified while preserving the intellectual property of the companies responsible for the models.
+      </p>
+      <p>
+        As with the development of nuclear weapons, frontier AI development can likely be paced only if we create a framework capable of verifying claims about research and development. A verification standard is thus a key tool for pacing frontier development, and may ease the geopolitical tensions that fuel the risks it poses.
+      </p>
+      <p>
+        Cryptography may not play a significant role in every aspect of verification, but it can certainly be a key tool in some. Verifiable computation, in particular, can show:
+      </p>
+      <ul>
+        <li>that compute is being used for inference specifically, and not training;</li>
+        <li>that a specific model, possibly one whose properties were previously audited, was used for inference, and not some other untested model.</li>
+      </ul>
+      <p>
+        Here I use "verifiable computation" to cover both attestation from trusted execution environments and SNARK-type constructions. Each comes with its own downsides: the former has been subjected to several tampering attacks, while the latter incurs significant computational costs. In both cases, it is possible to contain the leakage of sensitive information, such as model weights, through the verification mechanism.
+      </p>
+      <p>
+        Reports <a href="https://www.un.org/scientific-advisory-board/sites/default/files/2025-06/verification_of_frontier_ai.pdf">from</a> <a href="https://thefuturesociety.org/international-ai-verification">agencies</a> concerned with verification for AI safety agree on one point: significant R&amp;D work remains before verifiable computation techniques are deployable in practice.
+      </p>
+
+      <h3 id="conclusion">Conclusion</h3>
+      <p>
+        We should be wary of the ability of AI tools to be used to break cryptography quickly. At the same time, we should embrace these tools to update legacy infrastructures and build stronger, more ambitious cryptography. Strict regulations on open-weight models are an attack on open science and should be resisted. Finally, many of the challenges in building trustworthy, safe and privacy-preserving AI are, at their core, cryptographic problems.
+      </p>
+      <p>
+        A field that rests on problems being hard to solve must adapt to the invention of the problem-solving machine.
+      </p>
+    </main>
+  </div>
+</body>
+</html>
