@@ -9,6 +9,11 @@
     integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
   <style>
+    /* always reserve the scrollbar's space so the column sits at the same spot as on the blog pages */
+    html {
+      scrollbar-gutter: stable;
+    }
+
     a {
       text-decoration: none;
     }
@@ -16,11 +21,21 @@
     a:hover {
       text-decoration: underline;
     }
+
+    /* Same width as the blog: 45rem of text (720px) plus the 1.5rem side padding from p-4 */
+    .page {
+      max-width: 48rem;
+    }
+
+    /* section separators: same total space as before (1rem above + 3rem below), split evenly */
+    main hr {
+      margin: 2rem 0;
+    }
   </style>
 </head>
 
 <body>
-  <div class="col-lg-8 mx-auto p-4 py-md-5">
+  <div class="page mx-auto p-4 py-md-5">
     <img src="bg.png" style="width: 175px; image-resolution: 300dpi; float: left; padding-right: 10px;" alt="Louis Tremblay Thibault">
     <header class="pb-3 mb-5 border-bottom" style="padding-top: 3.5rem; padding-bottom: 8rem !important;">
       <h1>Louis Tremblay Thibault</h1>
@@ -32,16 +47,36 @@
         <h3>About me</h3>
       </a>
       <p>
-        I'm a Ph. D. candidate at <a href="https://www.etsmtl.ca/">École de Technologie Supérieure</a> and <a href="https://mila.quebec/">Mila</a> under the supervision of Prof. <a href="https://aivodji.github.io/">Ulrich Aïvodji</a> and Prof. <a href="https://kirija.github.io/">Marc-Olivier Killijian</a>.
+        I'm a Ph. D. candidate at <a target="_blank" href="https://www.etsmtl.ca/">École de Technologie Supérieure</a> and <a target="_blank" href="https://mila.quebec/">Mila</a> under the supervision of Prof. <a target="_blank" href="https://aivodji.github.io/">Ulrich Aïvodji</a> and Prof. <a target="_blank" href="https://kirija.github.io/">Marc-Olivier Killijian</a>.
       </p>
       <p>
-        Before that, I spent 4 years as a research engineer at <a href="https://www.zama.ai/">Zama</a> working on verifiable private computation and privacy-preserving blockchain systems.
+        Before that, I spent 4 years as a research engineer at <a target="_blank" href="https://www.zama.ai/">Zama</a> working on verifiable private computation and privacy-preserving blockchain systems.
       </p>
       <p>
-        <strong>Research interests:</strong> Applications of verifiable computation and fully homomorphic encryption towards safe, trustworthy and privacy-preserving AI.
+        <strong>Research interests:</strong> Verifiable computation, fully homomorphic encryption, and their application to safe, trustworthy and privacy-preserving AI.
       </p>
 
-      <hr class="col-3 col-md-3 mb-5">
+      <hr class="col-3 col-md-3">
+
+      <a name="selected-works">
+        <h3>Research highlights</h3>
+      </a>
+      <ul class="list-unstyled">
+        <li class="mb-1">
+          <a href="blog/cryptography-age-ai.html">On Cryptography in the Age of AI</a> (blog post)
+        </li>
+        <li class="mb-1">
+          <a target="_blank" href="https://arxiv.org/abs/2612.00649">Verifiable Tabular Foundation Models</a> (preprint)
+        </li>
+        <li class="mb-1">
+          <a target="_blank" href="https://eprint.iacr.org/2026/2804.pdf">Actively Secure PIR from Verifiable Linear Relations over Rings</a> (preprint)
+        </li>
+        <li>
+          <a target="_blank" href="https://scholar.google.com/citations?hl=fr&user=aOW-tBoAAAAJ">Full list of publications</a>
+        </li>
+      </ul>
+
+      <hr class="col-3 col-md-3">
 
       <div class="col-md-6">
         <a name="contact">
@@ -55,24 +90,27 @@
               for (var i = 0; i < emailriddlerarray.length; i++)
                 email += String.fromCharCode(emailriddlerarray[i])
               document.write(email)
-            </script>          
+            </script>
           </em>
         </p>
         <ul class="icon-list ps-0">
+          <li class="d-flex align-items-start mb-1">
+            <a href="blog/">Blog</a>
+          </li>
           <!-- <li>
               <a href="cv.pdf">CV</a>
             </li> -->
           <li class="d-flex align-items-start mb-1">
-            <a href="https://github.com/tremblaythibaultl/">GitHub</a>
+            <a target="_blank" href="https://github.com/tremblaythibaultl/">GitHub</a>
           </li>
           <li class="d-flex align-items-start mb-1">
-            <a href="https://dblp.org/pid/328/9479.html">DBLP</a>
+            <a target="_blank" href="https://dblp.org/pid/328/9479.html">DBLP</a>
           </li>
           <li class="d-flex align-items-start mb-1">
-            <a href="https://scholar.google.com/citations?hl=fr&user=aOW-tBoAAAAJ">Scholar</a>
+            <a target="_blank" href="https://scholar.google.com/citations?hl=fr&user=aOW-tBoAAAAJ">Scholar</a>
           </li>
           <li class="d-flex align-items-start mb-1">
-            <a href="https://www.linkedin.com/in/ltt/">LinkedIn</a>
+            <a target="_blank" href="https://www.linkedin.com/in/ltt/">LinkedIn</a>
           </li>
         </ul>
       </div>

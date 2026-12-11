@@ -10,6 +10,16 @@
     integrity="sha384-GLhlTQ8iRABdZLl6O3oVMWSktQOp6b7In1Zl3/Jr59b6EGGoI1aFkw7cmDA6j6gD" crossorigin="anonymous">
 
   <style>
+    /* always reserve the scrollbar's space so the column sits at the same spot on short and long pages */
+    html {
+      scrollbar-gutter: stable;
+    }
+
+    /* jump straight to anchors instead of Bootstrap's smooth scrolling */
+    :root {
+      scroll-behavior: auto;
+    }
+
     a {
       text-decoration: none;
     }
@@ -22,6 +32,26 @@
     .post {
       max-width: 48rem;
     }
+
+    .references li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* briefly highlight the entry or citation an anchor jumped to */
+    .references li:target,
+    a[id^="cite-"]:target {
+      animation: flash 2s ease-out;
+    }
+
+    @keyframes flash {
+      from {
+        background-color: #fff3cd;
+      }
+    }
+
+    .backref {
+      margin-right: 0.25rem;
+    }
   </style>
 </head>
 
@@ -29,7 +59,7 @@
   <div class="post mx-auto p-4 py-md-5">
     <header class="pb-3 mb-5 border-bottom">
       <h1 id="on-cryptography-in-the-age-of-ai">On Cryptography in the Age of AI</h1>
-      <h6><a href="../">Louis Tremblay Thibault</a></h6>
+      <h6><a href="../">Louis Tremblay Thibault</a> - <a href="./">Blog</a></h6>
       <h6>December 10, 2026</h6>
     </header>
 
@@ -58,7 +88,7 @@
         The consequences are already visible. Anthropic recently published a new, albeit galactic, quantum cryptanalysis of Module-LWE found using its own models. At the same time, it reported targeting plain LWE with those models without success. The community is therefore gaining confidence in LWE as it has now survived attacks from both human and artificial intelligence. But nothing guarantees that the next generation of models will not find concretely efficient algorithms for the problems that remain.
       </p>
       <p>
-        There is currently a great deal of speculation about cryptanalytic findings that have not been made public. On December 2nd, US <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">government</a> <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/">agencies</a> and <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">technology industry leaders</a> advised an accelerated migration away from legacy cryptography, toward post-quantum standards for which frontier labs have reported no practical attack so far. Nothing has been confirmed, but the prevailing reading of these announcements is that widely deployed elliptic-curve cryptography may be less secure against classical attacks than we thought.
+        There is currently a great deal of speculation about cryptanalytic findings that have not been made public. On December 2nd, US government agencies&nbsp;[<a href="#ref-1" id="cite-1">1</a>, <a href="#ref-2" id="cite-2">2</a>] and technology industry leaders&nbsp;[<a href="#ref-3" id="cite-3">3</a>] advised an accelerated migration away from legacy cryptography, toward post-quantum standards for which frontier labs have reported no practical attack so far. Nothing has been confirmed, but the prevailing reading of these announcements is that widely deployed elliptic-curve cryptography may be less secure against classical attacks than we thought.
       </p>
       <p>
         Such migrations are global-scale endeavours that take a long time to complete. Yet, artificial intelligence accelerates the cryptography-cryptanalysis cycle. New primitives can be invented more quickly, and we do not have to wait as long to test their limits. This calls for crypto-agility: the ability to quickly update the software that protects our digital infrastructure when our beliefs about hardness assumptions suddenly change.
@@ -75,7 +105,7 @@
         François Jacob split a scientist's occupation into day science and night science. Day science is the methodical, almost mechanical execution of experiments and measurements. Night science is the intuitive exploration driven by curiosity and judgement. Seen through this lens, AI is already extremely capable at day science, but to this day still fails at night science. To get the most out of these tools, one has to drive and steer the models toward paths that make sense in a night-science way.
       </p>
       <p>
-        A scientist equipped with decent judgement and intuition, and a tremendous amount of compute, can now tackle problems far more difficult than before. I believe that we, as scientists, should dare to be more ambitious about the problems we set out to solve. As a first source of inspiration, I propose the following areas which I believe have become more meaningful in the age of AI.
+        A scientist equipped with decent judgement and intuition, and a tremendous amount of compute, can now tackle problems far more difficult than before. I believe that we, as scientists, should dare to be more ambitious about the problems we set out to solve. As a first source of inspiration, I propose the following areas which I think have become more meaningful in the age of AI.
       </p>
       <ul>
         <li class="mb-2">
@@ -91,10 +121,10 @@
 
       <h3 id="3-concentration-of-power-and-what-is-left-for-academia" class="mt-5">Concentration of power, and what is left for academia</h3>
       <p>
-        I recommend reading Paul Grubbs' recent <a href="https://web.eecs.umich.edu/~paulgrub/essay.html">essay</a> on the risks facing the cryptography community if frontier AI labs were to restrict access to mainstream models for cryptography research. Strikingly, while this essay was being drafted, the labs in question did exactly that. As a result of this, scientific power is strongly concentrated in the hands of a select few.
+        I recommend reading Paul Grubbs' recent <a href="https://web.eecs.umich.edu/~paulgrub/essay.html" target="_blank">essay</a> on the risks facing the cryptography community if frontier AI labs were to restrict access to mainstream models for cryptography research. Strikingly, while this essay was being drafted, the labs in question did exactly that. As a result of this, scientific power is strongly concentrated in the hands of a select few.
       </p>
       <p>
-        For the good of their field, I believe cryptographers should have access to the best possible scientific tools. When states and frontier labs attempt to sever the link to scientific resources of such importance, individuals and academia should push back, diversify and seek sovereignty.
+        For the good of our field, I believe we cryptographers should have access to the best possible scientific tools. When states and frontier labs attempt to sever the link to scientific resources of such importance, individuals and academia should push back, diversify and seek sovereignty.
       </p>
       <p>
         For example, one way to diversify is to invest in independent AI systems: local inference of open-weight models, open harnesses and open agentic frameworks. Admittedly, this is a lot of effort to put in. It is the price to pay for sovereignty. One should also take into account the risks related to basing inference infrastructure on open-weight models, as their regulatory fate is uncertain to this day.
@@ -105,7 +135,7 @@
 
       <h3 id="4-how-cryptography-can-help-ai" class="mt-5">How cryptography can help AI</h3>
       <p>
-        I believe cryptographers can influence emerging AI systems for the better in three main ways. First, privacy-enhancing technologies can give users of AI stronger privacy guarantees. Second, cryptography can help build trustworthy AI systems. Third, cryptographers can play a concrete role in AI safety.
+        I trust cryptographers can influence emerging AI systems for the better in three main ways. First, privacy-enhancing technologies can give users of AI stronger privacy guarantees. Second, cryptography can help build trustworthy AI systems. Third, cryptographers can play a concrete role in AI safety.
       </p>
 
       <h5 id="privacy" class="mt-4">Privacy</h5>
@@ -124,7 +154,7 @@
         Trustworthy AI is an established subfield of AI research. It studies how to build AI systems that are privacy-preserving, accountable, explainable, reliable and fair. Interestingly, it borrows many of its techniques from cryptography: differential privacy, cryptographic proofs, homomorphic encryption and secure multi-party computation.
       </p>
       <p>
-        I believe this subfield would benefit greatly from additional scrutiny and creativity from the cryptographic community. There is so much to do, and so little cryptographer attention is paid to it. Several problems in AI trustworthiness have a cryptographic solution. For example, suppose an inference provider is subjected to an audit to test that its model satisfies some notion of fairness. The inference provider need not answer queries with the model that was audited if it is not bound to it. As a solution, cryptographic commitments and commit-and-prove SNARKs can be used to bind the inference provider to the model that was audited.
+        I believe this subfield would benefit greatly from additional scrutiny and creativity from the cryptographic community. There is so much to do, and little cryptographer attention is paid to it. Several problems in AI trustworthiness have a cryptographic solution. For example, suppose an inference provider is subjected to an audit to test that its model satisfies some notion of fairness. The inference provider need not answer queries with the model that was audited if it is not bound to it. As a solution, cryptographic commitments and commit-and-prove SNARKs can be used to bind the inference provider to the model that was audited.
       </p>
 
       <h5 id="ai-safety" class="mt-4">AI safety</h5>
@@ -159,7 +189,7 @@
         Here I use "verifiable computation" to cover both attestation from trusted execution environments and SNARK-type constructions. Each comes with its own downsides: the former has been subjected to several tampering attacks, while the latter incurs significant computational costs. In both cases, it is possible to contain the leakage of sensitive information, such as model weights, through the verification mechanism.
       </p>
       <p>
-        Reports <a href="https://www.un.org/scientific-advisory-board/sites/default/files/2025-06/verification_of_frontier_ai.pdf">from</a> <a href="https://thefuturesociety.org/international-ai-verification">agencies</a> concerned with verification for AI safety agree on one point: significant R&amp;D work remains before verifiable computation techniques are deployable in practice.
+        Reports from agencies concerned with verification for AI safety&nbsp;[<a href="#ref-4" id="cite-4">4</a>, <a href="#ref-5" id="cite-5">5</a>] agree on one point: significant R&amp;D work remains before verifiable computation techniques are deployable in practice.
       </p>
 
       <h3 id="conclusion">Conclusion</h3>
@@ -169,6 +199,40 @@
       <p>
         A field that rests on problems being hard to solve must adapt to the invention of the problem-solving machine.
       </p>
+
+      <h3 id="references" class="mt-5">References</h3>
+      <ol class="references">
+        <li id="ref-1">
+          <a href="#cite-1" class="backref" aria-label="Back to text">^</a>
+          National Security Agency.
+          <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/" target="_blank">NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems</a>.
+          December 2, 2026.
+        </li>
+        <li id="ref-2">
+          <a href="#cite-2" class="backref" aria-label="Back to text">^</a>
+          Office of the National Cyber Director, National Security Agency and Cybersecurity and Infrastructure Security Agency.
+          <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/" target="_blank">Joint Statement from ONCD, NSA, and CISA on Recent Advances in Cryptographic and Cybersecurity Capabilities</a>.
+          December 2, 2026.
+        </li>
+        <li id="ref-3">
+          <a href="#cite-3" class="backref" aria-label="Back to text">^</a>
+          Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle.
+          <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography" target="_blank">Joint statement on transition to post-quantum cryptography</a>.
+          December 2, 2026.
+        </li>
+        <li id="ref-4">
+          <a href="#cite-4" class="backref" aria-label="Back to text">^</a>
+          United Nations Scientific Advisory Board.
+          <a href="https://www.un.org/scientific-advisory-board/sites/default/files/2025-06/verification_of_frontier_ai.pdf" target="_blank">Verification of frontier AI</a>.
+          June 2025.
+        </li>
+        <li id="ref-5">
+          <a href="#cite-5" class="backref" aria-label="Back to text">^</a>
+          The Future Society.
+          <a href="https://thefuturesociety.org/international-ai-verification" target="_blank">How to make international AI verification a reality</a>.
+          September 2, 2026.
+        </li>
+      </ol>
     </main>
   </div>
 </body>
